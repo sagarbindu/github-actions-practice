@@ -1,27 +1,32 @@
-name: My First GitHub Actions Workflow
+name: Application CI Pipeline
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  first-job:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Print Welcome Message
-        run: echo "Welcome to GitHub Actions"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-      - name: Check Runner Details
-        run: |
-          echo "Runner OS:"
-          uname -a
-          echo "Current Directory:"
-          pwd
-          echo "Files:"
-          ls -la
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Tests
+        run: npm test
+
+      - name: Build Application
+        run: npm run build
