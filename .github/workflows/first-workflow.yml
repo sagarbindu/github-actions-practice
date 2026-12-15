@@ -1,63 +1,27 @@
-name: DevOps CI
+name: My First GitHub Actions Workflow
 
 on:
   push:
-    branches: 
+    branches:
       - main
-      - develop
-  pull_request:
-     branches:
-       - main
-  workflow_dispatch: 
-
-# on:
-#   workflow_dispatch:
-#     inputs:
-#       environment:
-#         description: Select deployment environment
-#         required: true
-#         type: choice
-#         options:
-#           - dev
-#           - test
-#           - prod
+  workflow_dispatch:
 
 jobs:
-  # build:
-  #   runs-on: ubuntu-latest
-
-  #   steps:
-  #     - name: Build
-  #       run: echo "Build stage"
-
-  # test:
-  #   needs: build
-  #   runs-on: ubuntu-latest
-
-  #   steps:
-  #     - name: Test
-  #       run: echo "Test stage"
-
-  # security:
-  #   needs: build
-  #   runs-on: ubuntu-latest
-
-  #   steps:
-  #     - name: Security
-  #       run: echo "Security stage"
-
-  deploy:
-    # needs: [test,security]
+  first-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Security
-        run: echo "deploy stage"
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Use secret
-        env:
-          DOCKER: ${{secrets.DOCKER_USERNAME}}
+      - name: Print Welcome Message
+        run: echo "Welcome to GitHub Actions"
+
+      - name: Check Runner Details
         run: |
-          echo "DOCKER"
-
-
+          echo "Runner OS:"
+          uname -a
+          echo "Current Directory:"
+          pwd
+          echo "Files:"
+          ls -la
